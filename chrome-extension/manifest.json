@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Bookmark Inbox Organizer MVP",
+  "version": "1.0.0",
+  "description": "📥 인박스 북마크 자동 정리 MVP",
+  "permissions": [
+    "bookmarks",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8787/*"
+  ],
+  "background": {
+    "service_worker": "service_worker.js"
+  },
+  "action": {
+    "default_title": "북마크 정리",
+    "default_popup": "popup.html"
+  }
+}

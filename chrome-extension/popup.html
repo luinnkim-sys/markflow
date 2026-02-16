@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>북마크 정리</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      width: 360px;
+      margin: 0;
+      padding: 16px;
+      color: #1a1a1a;
+      background: #f7f8fa;
+    }
+    h1 {
+      font-size: 16px;
+      margin: 0 0 12px;
+    }
+    .row { margin-bottom: 10px; }
+    label { font-size: 12px; display: block; margin-bottom: 4px; }
+    input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      font-size: 12px;
+      background: #fff;
+    }
+    select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      font-size: 12px;
+      background: #fff;
+    }
+    button {
+      border: 1px solid #d0d7de;
+      background: #fff;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-right: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    button.primary {
+      background: #0b57d0;
+      color: #fff;
+      border-color: #0b57d0;
+    }
+    pre {
+      font-size: 11px;
+      background: #fff;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      padding: 8px;
+      height: 180px;
+      overflow: auto;
+      white-space: pre-wrap;
+    }
+    .status-box {
+      background: #fff;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .status-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .progress {
+      width: 100%;
+      height: 10px;
+      background: #eef2f7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #0b57d0;
+      transition: width 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+  <h1>북마크 자동 정리</h1>
+
+  <div class="row">
+    <label for="tokenInput">LOCAL_SHARED_TOKEN</label>
+    <input id="tokenInput" type="text" placeholder="서버의 LOCAL_SHARED_TOKEN과 동일하게 입력" />
+  </div>
+
+  <div class="row">
+    <label><input id="dryRunInput" type="checkbox" /> Dry-run (실제 이동 안 함)</label>
+  </div>
+
+  <div class="row">
+    <label for="scopeSelect">실행 범위</label>
+    <select id="scopeSelect">
+      <option value="inbox-only">인박스만 정리</option>
+      <option value="all-except-excluded">전체 스캔(제외 폴더 제외)</option>
+      <option value="review-only">검토필요 재분류</option>
+      <option value="migrate-legacy">기존 3단계 폴더 정리</option>
+    </select>
+  </div>
+
+  <div class="row">
+    <label for="excludedFoldersInput">제외 폴더 이름(쉼표 구분)</label>
+    <input id="excludedFoldersInput" type="text" placeholder="예: 보관, 개인, 완료" />
+  </div>
+
+  <div class="row">
+    <button id="saveTokenBtn">토큰 저장</button>
+    <button id="saveSettingsBtn">설정 저장</button>
+    <button class="primary" id="runBtn">지금 정리 실행</button>
+    <button id="undoBtn">Undo 마지막 실행</button>
+    <button id="clearLockBtn">잠금 해제</button>
+  </div>
+
+  <div class="status-box">
+    <div class="status-line">
+      <span id="statusText">상태: 확인 중</span>
+      <span id="statusCount">0 / 0</span>
+    </div>
+    <div class="progress">
+      <div id="progressBar" class="progress-bar"></div>
+    </div>
+  </div>
+
+  <pre id="output">로딩 중...</pre>
+
+  <script src="popup.js"></script>
+</body>
+</html>
